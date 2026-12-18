@@ -5,16 +5,43 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-    <title>Página inicial</title>
+    <title>Clientes</title>
 </head>
 
 <body>
 
-    <div class="cadastro">
+    <div class="cadastro largo">
 
-        <h1>Bem-vindo!</h1>
-        <p>Esta é a sua página inicial.</p>
+        <h1>Meus clientes</h1>
 
+        {% if clientes %}
+        <div class="tabela-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th>CPF</th>
+                        <th>Email</th>
+                        <th>Telefone</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for c in clientes %}
+                    <tr>
+                        <td>{{ c["nome"] }}</td>
+                        <td>{{ c["cpf"] }}</td>
+                        <td>{{ c["email"] }}</td>
+                        <td>{{ c["telefone"] }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p>Nenhum cliente cadastrado ainda.</p>
+        {% endif %}
+
+        <a class="botao link-login" href="{{ url_for('novo_cliente') }}">Novo cliente</a>
         <a class="botao link-login" href="{{ url_for('sair') }}">Sair</a>
 
     </div>

@@ -77,3 +77,27 @@ input:focus {
     margin-top: 12px;
     text-decoration: none;
 }
+
+.largo {
+    width: 900px;
+}
+
+.tabela-container {
+    overflow-x: auto;
+    margin-top: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid purple;
+}
+
+th {
+    color: #c77dff;
+}
