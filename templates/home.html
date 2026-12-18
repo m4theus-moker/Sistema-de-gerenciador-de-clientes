@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Página inicial</title>
+</head>
+
+<body>
+
+    <div class="cadastro">
+
+        <h1>Bem-vindo!</h1>
+        <p>Esta é a sua página inicial.</p>
+
+        <a class="botao link-login" href="{{ url_for('sair') }}">Sair</a>
+
+    </div>
+
+</body>
+</html>

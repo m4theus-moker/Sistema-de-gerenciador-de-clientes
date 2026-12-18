@@ -1,0 +1,79 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    box-shadow: 6px 6px 12px 0px rgba(64, 0, 128, 1), -6px -6px 12px 0px rgba(255, 255, 255, 1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: black;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+}
+
+.cadastro {
+    color: white;
+    width: 400px;
+    max-width: 100%;
+    padding: 25px;
+    background-color: black;
+    box-shadow: 6px 6px 12px 0px rgb(128, 0, 255), -6px -6px 12px 0px rgb(255, 0, 0);
+    border: 2px solid purple;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.dados {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    margin-top: 20px;
+}
+
+input {
+    color: white;
+    background-color: black;
+    border: 2px solid purple;
+    font-size: 16px;
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+}
+
+input:focus {
+    border: 2px solid white;
+    outline: none;
+}
+
+.botao {
+    cursor: pointer;
+    background-color: black;
+    color: white;
+    width: 100%;
+    font-size: 14px;
+    border-radius: 12px;
+    padding: 15px;
+    border: 2px solid purple;
+    transition: 0.3s;
+}
+
+.botao:hover {
+    background-color: purple;
+}
+
+.link-login {
+    display: flex;
+    margin-top: 12px;
+    text-decoration: none;
+}
+
+.link-cadastro{
+
+    display: flex;
+    margin-top: 12px;
+    text-decoration: none;
+}
