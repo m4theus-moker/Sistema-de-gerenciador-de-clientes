@@ -146,8 +146,34 @@ criar_tabelas()
 @login_obrigatorio
 def excluir_cliente(id ):
     with closing(conectar()) as con, con:
-        con.execute("DELETE FROM clientes WHERE = ?", (id,))
-    return redirect(url_for("index.html"))
+        con.execute("DELETE FROM clientes WHERE id = ?", (id,))
+    return redirect(url_for("home"))
+
+@app.route("/editar_clientes/<int:id>", methods=["GET", "POST"])
+@login_obrigatorio
+def editar_clientes(id):
+    with closing(conectar()) as con, con:
+        cliente = con.execute(
+            "SELECT * FROM cliente WHERE id = ?",
+            (id,)
+        ).fetchone()
+
+    return render_template("editar_clientes.html", cliente=cliente)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 if __name__ == "__main__":

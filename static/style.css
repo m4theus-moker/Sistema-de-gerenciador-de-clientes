@@ -4,7 +4,6 @@
 }
 
 body {
-    box-shadow: 6px 6px 12px 0px rgba(64, 0, 128, 1), -6px -6px 12px 0px rgba(255, 255, 255, 1);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -20,7 +19,8 @@ body {
     max-width: 100%;
     padding: 25px;
     background-color: black;
-    box-shadow: 6px 6px 12px 0px rgb(128, 0, 255), -6px -6px 12px 0px rgb(255, 0, 0);
+    box-shadow: 6px 6px 12px 0px rgb(128, 0, 255),
+                -6px -6px 12px 0px rgb(255, 0, 0);
     border: 2px solid purple;
     border-radius: 12px;
     text-align: center;
@@ -49,7 +49,11 @@ input:focus {
     outline: none;
 }
 
+/* Botões gerais */
 .botao {
+    display: flex;
+    justify-content: center;
+    align-items: center;
     cursor: pointer;
     background-color: black;
     color: white;
@@ -59,29 +63,25 @@ input:focus {
     padding: 15px;
     border: 2px solid purple;
     transition: 0.3s;
+    text-decoration: none;
 }
 
 .botao:hover {
     background-color: purple;
 }
 
-.link-login {
-    display: flex;
+/* Links */
+.link-login,
+.link-cadastro {
     margin-top: 12px;
-    text-decoration: none;
 }
 
-.link-cadastro{
-
-    display: flex;
-    margin-top: 12px;
-    text-decoration: none;
-}
-
+/* Área de clientes */
 .largo {
     width: 900px;
 }
 
+/* Tabela */
 .tabela-container {
     overflow-x: auto;
     margin-top: 20px;
@@ -100,4 +100,16 @@ th, td {
 
 th {
     color: #c77dff;
+}
+
+/* Botão editar cliente */
+.botao.link-editar-cliente {
+    width: auto;
+    padding: 8px 12px;
+    white-space: nowrap;
+}
+
+.botao.link-editar-cliente:hover {
+    background-color: black;
+    border-color: red;
 }

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar cliente</title>
+</head>
+<body>
+
+    <h1>Editar cliente</h1>
+
+    <form method="POST">
+
+        <label>Nome:</label>
+        <input type="text" name="nome" value="{{ cliente['nome'] }}">
+
+        <label>CPF:</label>
+        <input type="text" name="cpf" value="{{ cliente['cpf'] }}">
+
+        <label>Email:</label>
+        <input type="email" name="email" value="{{ cliente['email'] }}">
+
+        <label>Telefone:</label>
+        <input type="text" name="telefone" value="{{ cliente['telefone'] }}">
+
+        <button type="submit">Salvar alterações</button>
+
+    </form>
+
+</body>
+</html>

@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -5,7 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-    <title>Clientes</title>
+    <title>Gerenciamento de clientes</title>
 </head>
 
 <body>
@@ -23,8 +24,10 @@
                         <th>CPF</th>
                         <th>Email</th>
                         <th>Telefone</th>
+                        <th>Ações</th>
                     </tr>
                 </thead>
+
                 <tbody>
                     {% for c in clientes %}
                     <tr>
@@ -32,17 +35,30 @@
                         <td>{{ c["cpf"] }}</td>
                         <td>{{ c["email"] }}</td>
                         <td>{{ c["telefone"] }}</td>
+
+                        <td>
+                            <a class="botao link-editar-cliente"
+                               href="{{ url_for('editar_clientes', id=c['id']) }}">
+                                Editar cliente
+                            </a>
+                        </td>
                     </tr>
                     {% endfor %}
                 </tbody>
             </table>
         </div>
+
         {% else %}
         <p>Nenhum cliente cadastrado ainda.</p>
         {% endif %}
 
-        <a class="botao link-login" href="{{ url_for('novo_cliente') }}">Novo cliente</a>
-        <a class="botao link-login" href="{{ url_for('sair') }}">Sair</a>
+        <a class="botao link-login" href="{{ url_for('novo_cliente') }}">
+            Novo cliente
+        </a>
+
+        <a class="botao link-login" href="{{ url_for('sair') }}">
+            Sair
+        </a>
 
     </div>
 
