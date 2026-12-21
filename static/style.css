@@ -3,6 +3,7 @@
     box-sizing: border-box;
 }
 
+/* Configuração geral da página */
 body {
     display: flex;
     justify-content: center;
@@ -13,6 +14,7 @@ body {
     padding: 20px;
 }
 
+/* Container de cadastro */
 .cadastro {
     color: white;
     width: 400px;
@@ -26,6 +28,23 @@ body {
     text-align: center;
 }
 
+/* Container de formulários */
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: black;
+    color: white;
+    width: 400px;
+    max-width: 100%;
+    font-size: 14px;
+    border-radius: 12px;
+    padding: 25px;
+    border: 2px solid purple;
+    text-decoration: none;
+}
+
+/* Organização dos campos */
 .dados {
     display: flex;
     flex-direction: column;
@@ -34,6 +53,7 @@ body {
     margin-top: 20px;
 }
 
+/* Campos de entrada */
 input {
     color: white;
     background-color: black;
@@ -45,7 +65,7 @@ input {
 }
 
 input:focus {
-    border: 2px solid white;
+    border-color: white;
     outline: none;
 }
 
@@ -67,8 +87,29 @@ input:focus {
 }
 
 .botao:hover {
+    background-color: #1a001a;
+    border-color: red;
+}
+
+/* Botão de recuperação de senha */
+.botao_rec_codigo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
     background-color: black;
-    border: red;
+    color: white;
+    width: 100%;
+    font-size: 14px;
+    border-radius: 12px;
+    padding: 15px;
+    border: 2px solid purple;
+    transition: 0.3s;
+}
+
+.botao_rec_codigo:hover {
+    background-color: #1a001a;
+    border-color: red;
 }
 
 /* Links */
@@ -80,6 +121,7 @@ input:focus {
 /* Área de clientes */
 .largo {
     width: 900px;
+    max-width: 100%;
 }
 
 /* Tabela */
@@ -93,7 +135,8 @@ table {
     border-collapse: collapse;
 }
 
-th, td {
+th,
+td {
     padding: 10px;
     text-align: left;
     border-bottom: 1px solid purple;
@@ -113,4 +156,29 @@ th {
 .botao.link-editar-cliente:hover {
     background-color: black;
     border-color: red;
+}
+
+.editar_clientes{
+    width: 400px;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 10px;
+    display: flex;
+    flex-direction: column ;
+    font-size: large;
+    box-shadow: 6px 6px 12px 0px rgb(128, 0, 255);
+}
+
+
+/* Responsividade para celulares */
+@media (max-width: 480px) {
+    .container,
+    .cadastro {
+        width: 100%;
+        padding: 20px;
+    }
+
+    .largo {
+        width: 100%;
+    }
 }
