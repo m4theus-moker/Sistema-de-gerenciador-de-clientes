@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Meu primeiro site</title>
+</head>
+
+<body>
+
+    <div class="cadastro">
+
+        <h1>Meu cadastro</h1>
+
+        <p>Preencha seus dados</p>
+
+        {% if mensagem %}
+        <p role="status">{{ mensagem }}</p>
+        {% endif %}
+        {% if erro %}
+        <p role="alert">{{ erro }}</p>
+        {% endif %}
+
+        <form class="dados" method="post">
+            <input type="text" name="nome" placeholder="Nome" required>
+
+            <input type="email" name="email" placeholder="Email" required>
+
+            <input type="date" name="data_nascimento" required>
+
+            <input type="password" name="senha" placeholder="Senha" required>
+
+            <input type="password" name="confirmar_senha" placeholder="Confirme a senha" required>
+
+            <input type="text" name="cpf" placeholder="Digite o seu CPF (só números)"  
+                inputmode="numeric" pattern="[0-9]{11}" maxlength="11" required>
+
+            <button class="botao" type="submit">
+                Cadastrar
+            </button>
+        </form>
+<a class="botao link-login" href="{{ url_for('login') }}">
+    Já fez o cadastro? Faça o login
+</a>
+<a class="botao link-esqueceu-senha" href="{{url_for('Esqueceu_senha')}}">
+    Esqueceu a senha?
+</a>
+    </div>
+
+</body>
+</html>

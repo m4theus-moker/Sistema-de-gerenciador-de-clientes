@@ -67,7 +67,8 @@ input:focus {
 }
 
 .botao:hover {
-    background-color: purple;
+    background-color: black;
+    border: red;
 }
 
 /* Links */
