@@ -308,6 +308,7 @@ def verificacao_codigo():
 
 #  |-----------verificação do código----------------|
 
+
 @app.route("/nova-senha", methods=["GET", "POST"])
 def nova_senha():
     usuario_id = session.get("redefinir_usuario_id")
@@ -316,15 +317,26 @@ def nova_senha():
         return redirect(url_for("Esqueceu_senha"))
 
     if request.method == "POST":
-        if request.form["senha"] != request.form["confirmar_senha"]:
-            return render_template("nova_senha.html", erro="As senhas não conferem")
+
+        senha_digitada = request.form["nova_senha"]
+        confirma_nova_senha = request.form["confirma_nova_senha"]
+
+        if senha_digitada != confirma_nova_senha:
+            return render_template(
+                "nova_senha.html",
+                erro="As senhas não conferem"
+            )
 
         with closing(conectar()) as con, con:
             con.execute(
                 "UPDATE usuarios SET senha = ? WHERE id = ?",
-                (generate_password_hash(request.form["senha"]), usuario_id)
+                (generate_password_hash(senha_digitada), usuario_id)
             )
-            con.execute("DELETE FROM recuperacao_senha WHERE usuario_id = ?", (usuario_id,))
+
+            con.execute(
+                "DELETE FROM recuperacao_senha WHERE usuario_id = ?",
+                (usuario_id,)
+            )
 
         session.clear()
         return redirect(url_for("login"))
